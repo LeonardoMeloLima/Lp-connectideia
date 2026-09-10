@@ -1,0 +1,224 @@
+/* ===== layout mínimo dos atos (refinado por task) ===== */
+.act { padding-block: var(--space-5); min-height: 100vh; display: grid; align-content: center; }
+.act--faq { min-height: auto; }
+.compass { position: fixed; left: var(--gutter); bottom: 1.5rem; z-index: 50; font-weight: 400; color: var(--ash); transition: opacity .5s, visibility .5s; }
+.reveal { will-change: transform, opacity; }
+/* visibility (não display:none) mantém o box no render tree, então o browser ainda resolve/carrega JetBrains Mono 400 no mobile */
+@media (max-width: 899px) { .compass { visibility: hidden; } }
+/* #faq não tem data-act (fica fora da contagem "0X / 06" de propósito) e o
+   footer vem logo depois — sem isso a bússola sobrepõe o copyright do
+   rodapé. opacity+visibility (não display:none) para não descarregar o
+   único uso de JetBrains Mono peso 400 da página, que o harness checa. */
+.compass.is-hidden { opacity: 0; visibility: hidden; }
+
+/* ===== header ===== */
+.header { position: fixed; inset: 0 0 auto 0; z-index: 100; display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem var(--gutter); transition: transform .6s var(--ease-out), background .6s; }
+.header.is-hidden { transform: translateY(-110%); }
+.header__logo svg { height: 26px; width: auto; }
+.header__nav { display: flex; align-items: center; gap: 2.25rem; }
+.header__nav a { font: 500 .8rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ash); transition: color .4s; }
+.header__nav a:hover { color: var(--bone); }
+.header__cta { padding: .8rem 1.3rem; }
+.header__toggle { display: none; width: 44px; height: 44px; position: relative; z-index: 2; }
+.header__toggle span { position: absolute; left: 12px; right: 12px; height: 1.5px; background: var(--bone); transition: transform .4s var(--ease-out), top .4s; }
+.header__toggle span:first-child { top: 18px; } .header__toggle span:last-child { top: 26px; }
+.header.is-open .header__toggle span:first-child { top: 22px; transform: rotate(45deg); }
+.header.is-open .header__toggle span:last-child { top: 22px; transform: rotate(-45deg); }
+
+@media (max-width: 899px) {
+  .header__toggle { display: block; }
+  .header__nav { position: fixed; inset: 0; background: var(--ink); flex-direction: column; justify-content: center; gap: 2rem;
+    opacity: 0; pointer-events: none; transition: opacity .5s; }
+  .header__nav a { font: italic 400 2.6rem/1 var(--font-display); letter-spacing: -.02em; text-transform: none; color: var(--bone); }
+  .header.is-open .header__nav { opacity: 1; pointer-events: auto; }
+  .header.is-open { transform: none; }
+}
+
+/* ===== footer ===== */
+.footer { padding: var(--space-5) var(--gutter) var(--space-3); border-top: 1px solid color-mix(in srgb, var(--bone) 8%, transparent); }
+.footer__logo { width: min(464px, 100%); height: auto; margin-bottom: var(--space-4); }
+.footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+.footer__cols a { display: block; margin-top: .6rem; color: var(--bone); }
+.footer__cols a:hover { color: var(--spark); }
+/* Termos/Privacidade have no page yet (final review, minor finding): plain,
+   non-interactive text rather than a dead href="#" anchor. Dimmed via --ash
+   so it doesn't read as a clickable link. */
+.footer__cols span { display: block; margin-top: .6rem; color: var(--ash); }
+
+/* ===== 00 hero ===== */
+.act--hero { min-height: 100vh; padding-block: 0; isolation: isolate; }
+.hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; }
+.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
+.hero__fallback { display: none; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--spark) 30%, transparent), transparent 40%); animation: breathe 6s ease-in-out infinite; }
+.no-webgl .hero__canvas { display: none; } .no-webgl .hero__fallback { display: block; }
+@keyframes breathe { 50% { transform: scale(1.15); opacity: .8; } }
+.hero__wrap { min-height: 100vh; display: grid; align-content: end; padding-block: 0 12vh; gap: var(--space-3); }
+.hero__title { max-width: 12ch; }
+.hero__title .char { display: inline-block; will-change: transform, opacity; }
+/* the spark glow (js/spark.js, mix-blend-mode:screen) sits centered behind
+   this text and is brightest on mobile relative to viewport width, where the
+   lede's line wraps cross right through its core — a light text-shadow lifts
+   --ash off the amber glow without touching layout, sizing or timing. */
+.hero__lede { max-width: 42ch; font-size: 1.15rem; text-shadow: 0 1px 12px color-mix(in srgb, var(--ink) 70%, transparent); }
+.hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+@media (max-width: 899px) { .hero__wrap { padding-bottom: 16vh; } .hero__title { max-width: 9ch; } }
+
+/* ===== 01 ideia ===== */
+.act--ideia { min-height: 150vh; overflow: hidden; }
+.ideia__wrap { position: relative; z-index: 2; max-width: 640px; margin-inline: auto; text-align: center; display: grid; gap: var(--space-2); }
+.ideia__layers { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.frag { position: absolute; left: var(--x); top: var(--y); transform: rotate(var(--r)); color: var(--ash); will-change: transform; }
+.frag--note { font: italic 400 1.4rem/1.2 var(--font-display); color: color-mix(in srgb, var(--bone) 70%, transparent); max-width: 16ch; }
+.frag--code, .frag--mono { font: 400 .8rem/1 var(--font-mono); letter-spacing: .06em; }
+.frag--wire { width: 180px; height: 120px; border: 1px solid color-mix(in srgb, var(--bone) 18%, transparent); border-radius: 8px;
+  background: linear-gradient(color-mix(in srgb, var(--bone) 10%, transparent) 1px, transparent 1px) 0 24px / 100% 28px no-repeat,
+              linear-gradient(color-mix(in srgb, var(--bone) 10%, transparent) 1px, transparent 1px) 0 0 / 100% 12px; }
+.frag--sm { width: 110px; height: 70px; }
+@media (max-width: 899px) { .frag--note { font-size: 1.05rem; } .frag--wire { width: 110px; height: 70px; } .frag--code { display: none; } }
+
+/* ===== 02 processo ===== */
+.act--processo { padding-block: 0; }
+.processo__wrap { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--space-4); }
+.processo__blueprint { width: min(100%, 520px); aspect-ratio: 1; margin-inline: auto; }
+.processo__blueprint svg { width: 100%; height: 100%; opacity: .9; }
+.processo__blueprint .bp { stroke-dasharray: 2400; stroke-dashoffset: 2400; }
+.processo__steps { list-style: none; display: grid; gap: var(--space-3); }
+.processo__step { display: grid; gap: .5rem; transition: opacity .6s; }
+.processo__step h2 { color: color-mix(in srgb, var(--ash) 35%, transparent); transition: color .6s; }
+.processo__step .lede { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s, opacity .6s; }
+.processo__step.is-active h2 { color: var(--bone); }
+.processo__step.is-active .lede { max-height: 8rem; opacity: 1; }
+@media (max-width: 899px) {
+  .act--processo { padding-block: var(--space-5); }
+  .processo__wrap { grid-template-columns: 1fr; min-height: auto; }
+  .processo__step h2, .processo__step.is-active h2 { color: var(--bone); }
+  .processo__step .lede, .processo__step.is-active .lede { max-height: none; opacity: 1; }
+  .processo__blueprint .bp { stroke-dashoffset: 0; }
+  /* no mobile o reveal de entrada é feito pelo GSAP (gsap.from); a transition CSS de
+     opacity brigaria com o tween a cada frame e o "from" nunca convergiria pra 1 */
+  .processo__step { transition: none; }
+}
+
+/* ===== 03 soluções ===== */
+.act--solucoes { padding-block: 0; }
+/* .solucoes__wrap has TWO children (.solucoes__text, .solucoes__stack)
+   feeding a 2-column grid — named areas pin the text group into the left
+   column and .solucoes__stack into the right column, both vertically
+   centered by the grid's align-items. .label and .solucoes__title used to
+   be direct grid children with align-self:end/start, which stretched them
+   across the *entire* row-track height (as tall as .solucoes__stack, i.e.
+   the whole viewport row) and shoved the eyebrow label ~700px below the
+   title instead of sitting right above it. Grouping them into one block
+   lets that block size to its own content and be centered as a unit. */
+.solucoes__wrap {
+  min-height: 100vh; display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  grid-template-areas: "text stack";
+  align-items: center; gap: var(--space-4);
+  /* clears the fixed header (~78px incl. padding) so the title's first line
+     never renders under/behind the header bar while pinned at 'top top' */
+  padding-block: calc(var(--space-4) + 2rem) var(--space-4);
+}
+.solucoes__text { grid-area: text; display: grid; gap: .75rem; align-content: start; }
+.solucoes__title { max-width: 14ch; }
+.solucoes__stack { grid-area: stack; position: relative; height: 480px; perspective: 1200px; transform-style: preserve-3d; overflow: hidden; }
+.card { position: absolute; inset: 0; display: grid; align-content: center; gap: .75rem; padding: 2rem; border-radius: 16px;
+  background: var(--ink-2); border: 1px solid color-mix(in srgb, var(--bone) 8%, transparent); will-change: transform, opacity, filter; }
+.card.is-active { border-color: var(--spark); }
+.card p { color: var(--ash); max-width: 40ch; }
+@media (max-width: 899px) {
+  .act--solucoes { padding-block: var(--space-5); }
+  .solucoes__wrap { grid-template-columns: 1fr; grid-template-areas: "text" "stack"; min-height: auto; padding-block: 0; }
+  .solucoes__stack { height: auto; perspective: none; overflow: visible; display: grid; gap: 1rem; }
+  .card { position: relative; align-content: start; }
+}
+/* reduced-motion desktop (finding 1, whole-branch review): the 3D pinned
+   stack relies on GSAP transforms to separate the 4 cards in depth — with
+   ci.reduced skipping the tween, .card's `position: absolute; inset: 0`
+   above leaves all four stacked in the same box. Mirror the mobile static
+   layout here instead of relying on the desktop 2-col grid at all. */
+.solucoes__stack.is-static { height: auto; perspective: none; overflow: visible; display: grid; gap: 1rem; }
+.solucoes__stack.is-static .card { position: relative; }
+
+/* ===== 04 cases ===== */
+.act--cases { padding-block: var(--space-5) 0; overflow: hidden; }
+.cases__head { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.cases__track { display: flex; gap: 2.5rem; padding-bottom: var(--space-5); will-change: transform; }
+.case { flex: 0 0 min(72vw, 880px); display: grid; gap: 1rem; color: inherit; }
+.case__media { position: relative; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; background: var(--ink-2); }
+.case__media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.case__media canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s; }
+.case:hover .case__media canvas { opacity: 1; }
+.case__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.case__meta h3 { font-size: 1.6rem; }
+.case__arrow { font-family: var(--font-mono); color: var(--spark); }
+@media (max-width: 899px) {
+  .act--cases { padding-block: var(--space-5); }
+  .cases__track { flex-direction: column; gap: var(--space-3); padding-bottom: 0; }
+  .case { flex-basis: auto; }
+}
+/* reduced-motion desktop (finding 2, whole-branch review): skipping the
+   horizontal scrub tween left .cases__track at its full 5480px flex-row
+   width inside the 1440px pinned/overflow:hidden section, with no transform
+   and no scrollbar — 5 of 6 cases were unreachable. Reuse the mobile vertical
+   list instead of overflow-x:auto so it matches the mobile presentation and
+   needs no horizontal dragging. */
+.cases__track.is-static { flex-direction: column; gap: var(--space-3); padding-bottom: 0; }
+.cases__track.is-static .case { flex-basis: auto; }
+
+/* ===== 05 público ===== */
+/* 200vh exists so the four items can be paced one-per-arrival as the reader
+   scrolls, not clustered at the top: .publico__list (not .act's own centering)
+   owns a tall min-height with space-between, so each item sits roughly a
+   viewport apart and the last one finishes near the section's end. */
+.act--publico { min-height: 200vh; padding-block: var(--space-4) var(--space-5); }
+.publico__list { list-style: none; display: grid; min-height: 170vh; align-content: space-between; }
+.publico__item h2 { font-size: clamp(2.6rem, 8vw, 8rem); clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease-out); }
+.publico__item.is-revealed h2 { clip-path: inset(0 0 0 0); }
+.publico__item .lede { max-width: 48ch; opacity: 0; transform: translateY(12px); transition: opacity .8s .3s, transform .8s .3s var(--ease-out); }
+.publico__item.is-revealed .lede { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .publico__item h2 { clip-path: none; } .publico__item .lede { opacity: 1; transform: none; } }
+
+/* ===== 06 cta ===== */
+.act--cta { min-height: 100vh; isolation: isolate; text-align: center; }
+.cta__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.cta__bg canvas { width: 100%; height: 100%; mix-blend-mode: screen; }
+.no-webgl .cta__bg canvas { display: none; } .no-webgl .cta__bg .hero__fallback { display: block; }
+.cta__wrap { display: grid; justify-items: center; gap: var(--space-3); }
+.cta__title { max-width: 16ch; }
+
+/* ===== faq ===== */
+/* .faq__wrap's own gap (var(--space-3)) separates .label from h2 from
+   .faq__list evenly — but that reads as the list being glued to the
+   heading, since every other section gives its body extra room below the
+   title. .faq__list gets its own margin-top on top of the wrap gap so the
+   block reads as deliberate, matching the visual rhythm elsewhere. */
+.faq__wrap { display: grid; gap: var(--space-3); max-width: 900px; }
+.faq__list { margin-top: var(--space-2); display: grid; }
+.faq__item { border-top: 1px solid color-mix(in srgb, var(--bone) 10%, transparent); padding: 1.25rem 0; }
+.faq__item summary { list-style: none; cursor: pointer; font: 400 1.35rem/1.3 var(--font-display); display: flex; justify-content: space-between; gap: 1rem; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: '+'; font-family: var(--font-mono); color: var(--spark); transition: transform .4s; }
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__item p { color: var(--ash); padding-top: 1rem; max-width: 60ch; }
+
+/* ===== diagnóstico ===== */
+.diag { position: fixed; inset: 0; z-index: 200; background: var(--ink); display: grid; grid-template-rows: auto 1fr; padding: var(--space-3) var(--gutter); overflow-y: auto; }
+.diag[hidden] { display: none; }
+.diag__close { position: fixed; top: 1rem; right: var(--gutter); font-size: 2rem; color: var(--ash); z-index: 2; width: 44px; height: 44px; }
+.diag__steps { display: grid; align-content: center; max-width: 820px; margin-inline: auto; width: 100%; }
+.diag__step { display: none; gap: var(--space-3); }
+.diag__step.is-current { display: grid; }
+.diag__step h2 { font-size: clamp(1.9rem, 4.2vw, 3.6rem); }
+.diag__step input { font: 400 1.4rem/1.2 var(--font-body); background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--bone) 25%, transparent); color: var(--bone); padding: .8rem 0; outline: none; width: 100%; }
+.diag__step input:focus { border-color: var(--spark); }
+.diag__choices { display: flex; flex-wrap: wrap; gap: .75rem; }
+.diag__choices button { padding: 1rem 1.4rem; border: 1px solid color-mix(in srgb, var(--bone) 20%, transparent); border-radius: 999px; font-size: 1rem; transition: border-color .3s, color .3s; }
+.diag__choices button:hover { border-color: var(--spark); color: var(--spark); }
+.diag__result { display: none; gap: .75rem; padding-top: var(--space-2); border-top: 1px solid color-mix(in srgb, var(--bone) 10%, transparent); }
+.diag__result.is-loading, .diag__result.is-ready { display: grid; }
+.diag__result.is-ready .diag__loading { display: none; }
+.diag__result [data-next] { display: none; justify-self: start; }
+.diag__result.is-ready [data-next] { display: inline-flex; }

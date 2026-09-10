@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConnectIdeia — Transformamos ideias em negócios reais</title>
+  <meta name="description" content="Apps, landing pages e agentes de IA com visão estratégica. Diagnóstico gratuito com IA do seu negócio.">
+  <meta property="og:title" content="ConnectIdeia — Da ideia ao negócio real">
+  <meta property="og:description" content="Construímos apps, landing pages e agentes de IA que transformam sua ideia em um negócio real.">
+  <meta property="og:image" content="https://www.connectideia.com.br/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.connectideia.com.br/assets/og.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+  <a class="sr-only" href="#hero">Ir para o conteúdo</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <a class="header__logo" href="#hero">
+      <span class="sr-only">ConnectIdeia — início</span>
+      <svg width="135" height="31" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 54"><style>.c{font:400 52px 'Instrument Serif',Georgia,serif;fill:#ECE8E1;letter-spacing:-0.02em}.s{font:italic 400 52px 'Instrument Serif',Georgia,serif;fill:#ECE8E1;letter-spacing:-0.02em}</style><text x="0" y="46"><tspan class="c">Connect</tspan><tspan class="s" dx="3.1">Ideia</tspan></text><rect x="199.4" y="7.85" width="7.2" height="7.8" fill="var(--ink)"/><circle id="spark-dot" class="spark-dot" cx="204.2" cy="5.2" r="3.3" fill="#F2B544"/></svg>
+    </a>
+    <button class="header__toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span></button>
+    <nav class="header__nav" id="nav">
+      <a href="#processo">Processo</a>
+      <a href="#cases">Cases</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#contato">Contato</a>
+      <button class="btn btn--spark header__cta" data-open-diagnostico>Analisar meu negócio</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="act act--hero" data-act="00" id="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <!-- Reserved: hero background video, blocked by 0 Higgsfield credits (see assets/README.md).
+             When available, drop in assets/hero/loop.mp4 (≤2MB, muted loop), add
+             poster="assets/hero/poster.avif", and uncomment this <video> tag — no JS change needed.
+             The OGL amber spark shader (js/spark.js) already renders the full hero background;
+             this video is an optional atmospheric layer behind it, not a requirement.
+        <video class="hero__video" autoplay muted loop playsinline preload="metadata"></video>
+        -->
+        <canvas class="hero__canvas" id="hero-canvas"></canvas>
+        <div class="hero__fallback"></div>
+      </div>
+      <div class="wrap hero__wrap">
+        <h1 class="hero__title">Toda ideia começa como um <em>ponto de luz.</em></h1>
+        <p class="lede hero__lede">Construímos apps, landing pages e agentes de IA que transformam sua ideia em um negócio real.</p>
+        <div class="hero__cta">
+          <button class="btn btn--spark" data-open-diagnostico>Analisar meu negócio</button>
+          <span class="label">Diagnóstico gratuito com IA. Sem compromisso.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="act act--ideia" data-act="01" id="ideia">
+      <div class="wrap ideia__wrap">
+        <h2 class="ideia__title">Você tem a <em>visão.</em></h2>
+        <p class="lede">Fragmentada, urgente, cheia de possibilidades. É assim que toda ideia chega até nós.</p>
+      </div>
+      <div class="ideia__layers" aria-hidden="true">
+        <span class="frag frag--note" data-depth="0.2" style="--x:8%;--y:12%;--r:-6deg">e se a gente…</span>
+        <span class="frag frag--code" data-depth="0.6" style="--x:72%;--y:18%;--r:3deg">const ideia = await validar()</span>
+        <span class="frag frag--wire" data-depth="1.0" style="--x:15%;--y:62%;--r:4deg"></span>
+        <span class="frag frag--note" data-depth="1.4" style="--x:78%;--y:70%;--r:-8deg">precisa estar pronto em 6 semanas</span>
+        <span class="frag frag--mono" data-depth="0.4" style="--x:52%;--y:8%;--r:0deg">MVP · v0.1</span>
+        <span class="frag frag--wire frag--sm" data-depth="0.8" style="--x:60%;--y:48%;--r:-3deg"></span>
+        <span class="frag frag--note" data-depth="1.2" style="--x:30%;--y:30%;--r:5deg">o cliente pergunta isso toda semana</span>
+        <span class="frag frag--code" data-depth="0.3" style="--x:5%;--y:85%;--r:2deg">POST /api/leads → 201</span>
+        <span class="frag frag--mono" data-depth="1.1" style="--x:88%;--y:40%;--r:0deg">ROI ?</span>
+        <span class="frag frag--note" data-depth="0.7" style="--x:45%;--y:80%;--r:-4deg">automatizar o atendimento</span>
+        <span class="frag frag--wire" data-depth="1.3" style="--x:82%;--y:5%;--r:6deg"></span>
+        <span class="frag frag--mono" data-depth="0.5" style="--x:25%;--y:48%;--r:0deg">2026 · Q4</span>
+      </div>
+    </section>
+
+    <section class="act act--processo" data-act="02" id="processo">
+      <div class="wrap processo__wrap">
+        <div class="processo__blueprint" aria-hidden="true">
+          <svg viewBox="0 0 600 600" fill="none" stroke="var(--spark)" stroke-width="1">
+            <path class="bp" d="M60 60 H540 V540 H60 Z"/>
+            <path class="bp" d="M60 200 H540 M60 360 H540 M300 60 V540"/>
+            <path class="bp" d="M100 100 h160 v60 h-160 z M340 100 h160 v60 h-160 z"/>
+            <path class="bp" d="M100 240 h400 M100 270 h300 M100 300 h340"/>
+            <path class="bp" d="M100 400 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 M340 400 h160 M340 430 h120 M340 460 h140"/>
+            <circle class="bp" cx="300" cy="300" r="6" fill="var(--spark)" stroke="none"/>
+          </svg>
+        </div>
+        <ol class="processo__steps">
+          <li class="processo__step is-active" data-step="1"><span class="label">01</span><h2>Descoberta</h2><p class="lede">Mapeamos sua visão e identificamos onde IA e automação geram escala real.</p></li>
+          <li class="processo__step" data-step="2"><span class="label">02</span><h2>Validação</h2><p class="lede">Confirmamos que a solução resolve o problema certo, antes de escrever código.</p></li>
+          <li class="processo__step" data-step="3"><span class="label">03</span><h2>Planejamento</h2><p class="lede">Plano de ação detalhado, sprints curtas, escopo sem surpresa.</p></li>
+          <li class="processo__step" data-step="4"><span class="label">04</span><h2>Entrega</h2><p class="lede">Lançamento com performance impecável e valor imediato ao negócio.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="act act--solucoes" data-act="03" id="solucoes">
+      <div class="wrap solucoes__wrap">
+        <div class="solucoes__text">
+          <p class="label">Soluções</p>
+          <h2 class="solucoes__title">Estratégia, design e tecnologia <em>operando juntos.</em></h2>
+        </div>
+        <div class="solucoes__stack">
+          <article class="card" data-card="1"><span class="label">Solução 01</span><h3>Apps &amp; Plataformas</h3><p>Aplicações web e mobile sob medida (PWA, nativo, dashboards) com arquitetura escalável e IA desde o primeiro dia.</p></article>
+          <article class="card" data-card="2"><span class="label">Solução 02</span><h3>Landing Pages</h3><p>Design premium, copy persuasiva e performance extrema para tornar sua oferta irresistível.</p></article>
+          <article class="card" data-card="3"><span class="label">Solução 03</span><h3>Automações &amp; IA</h3><p>Agentes e automações trabalhando 24/7, reduzindo custo e aumentando eficiência.</p></article>
+          <article class="card" data-card="4"><span class="label">Solução 04</span><h3>Consultoria &amp; Growth</h3><p>Da concepção ao lançamento, com estratégia clara e retorno real.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="act act--cases" data-act="04" id="cases">
+      <div class="wrap cases__head">
+        <p class="label">Lançamentos</p>
+        <h2>Ideias que viraram <em>negócio.</em></h2>
+      </div>
+      <div class="cases__track" id="cases-track"><!-- Task 8 renderiza a partir de js/data/cases.js --></div>
+    </section>
+
+    <section class="act act--publico" data-act="05" id="publico">
+      <div class="wrap">
+        <p class="label">Para quem é</p>
+        <ul class="publico__list">
+          <li class="publico__item"><h2>Fundadores</h2><p class="lede">Transformamos sua visão em produto real com a velocidade e o design que o mercado exige.</p></li>
+          <li class="publico__item"><h2>Empresas em crescimento</h2><p class="lede">Automações e IA para sustentar crescimento acelerado e eficiente.</p></li>
+          <li class="publico__item"><h2>Empreendedores</h2><p class="lede">Delegue a complexidade técnica e foque no que traz resultado.</p></li>
+          <li class="publico__item"><h2>Líderes de inovação</h2><p class="lede">Presença digital e processos modernos, com agilidade e impacto visual.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="act act--cta" data-act="06" id="cta">
+      <div class="cta__bg" aria-hidden="true"><canvas id="cta-canvas"></canvas><div class="hero__fallback"></div></div>
+      <div class="wrap cta__wrap">
+        <h2 class="cta__title">Sua ideia já é um ponto de luz.<br><em>A gente transforma em negócio.</em></h2>
+        <button class="btn btn--spark" data-open-diagnostico>Analisar meu negócio</button>
+      </div>
+    </section>
+
+    <section class="act act--faq" id="faq">
+      <div class="wrap faq__wrap">
+        <p class="label">FAQ</p>
+        <h2>Clareza <em>estratégica.</em></h2>
+        <div class="faq__list">
+          <details class="faq__item"><summary>O que diferencia um ecossistema da ConnectIdeia de um site comum?</summary><p>Um site comum é estático. Nosso ecossistema é dinâmico, integrado com IA para qualificação de leads e automação de processos, focado em conversão de alto nível e experiência do usuário.</p></details>
+          <details class="faq__item"><summary>Eu preciso entender de tecnologia ou IA para gerenciar o projeto?</summary><p>Não. Desenvolvemos soluções "chave na mão". Toda a complexidade tecnológica é gerenciada por nós, para que você possa focar exclusivamente na estratégia e no crescimento do seu negócio.</p></details>
+          <details class="faq__item"><summary>O código e a estrutura serão de minha propriedade?</summary><p>Sim, total. Todos os ativos, códigos e integrações são de propriedade da sua empresa. Não criamos dependência de plataformas proprietárias travadas.</p></details>
+          <details class="faq__item"><summary>Quanto tempo leva para meu ecossistema estar operando?</summary><p>Trabalhamos com sprints de alta performance. Colocamos sua estrutura estratégica operacional em poucas semanas, sem comprometer o rigor técnico.</p></details>
+          <details class="faq__item"><summary>Como funciona o suporte após o lançamento?</summary><p>Acompanhamento estratégico contínuo. Nosso objetivo não é entregar e sumir, mas garantir que o ecossistema evolua conforme sua demanda escala.</p></details>
+          <details class="faq__item"><summary>As soluções de IA são genéricas ou personalizadas?</summary><p>Totalmente personalizadas. Cada agente ou automação é configurado para o seu modelo de negócio, respeitando seu tom de voz e objetivos de conversão.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contato">
+    <div class="wrap footer__wrap">
+      <svg class="footer__logo" width="464" height="108" role="img" aria-label="ConnectIdeia" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 54"><style>.c{font:400 52px 'Instrument Serif',Georgia,serif;fill:#ECE8E1;letter-spacing:-0.02em}.s{font:italic 400 52px 'Instrument Serif',Georgia,serif;fill:#ECE8E1;letter-spacing:-0.02em}</style><text x="0" y="46"><tspan class="c">Connect</tspan><tspan class="s" dx="3.1">Ideia</tspan></text><rect x="199.4" y="7.85" width="7.2" height="7.8" fill="var(--ink)"/><circle class="spark-dot" cx="204.2" cy="5.2" r="3.3" fill="#F2B544"/></svg>
+      <div class="footer__cols">
+        <div><p class="label">Contato</p><a href="mailto:contato@connectideia.com.br">contato@connectideia.com.br</a><a href="https://wa.me/5519991697179" target="_blank" rel="noopener">+55 19 99169-7179</a></div>
+        <div><p class="label">Social</p><a href="https://instagram.com/connectideia" target="_blank" rel="noopener">Instagram</a><a href="https://linkedin.com/company/connectideia" target="_blank" rel="noopener">LinkedIn</a></div>
+        <div><p class="label">Legal</p><span>Termos</span><span>Privacidade</span></div>
+      </div>
+      <p class="label footer__copy">© 2026 ConnectIdeia. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="compass label" id="compass" aria-hidden="true" data-qa-ignore>00 / 06</div>
+  <div class="diag" id="diagnostico" hidden role="dialog" aria-modal="true" aria-labelledby="diag-title">
+    <button class="diag__close" data-close aria-label="Fechar">×</button>
+    <div class="diag__progress label"><span data-progress>Passo 1 de 6</span></div>
+    <div class="diag__steps">
+      <form class="diag__step is-current" data-step="1" novalidate><h2 id="diag-title">Vou analisar seu negócio com IA. <em>Qual seu melhor e-mail?</em></h2><input type="email" name="email" required placeholder="voce@empresa.com.br" autocomplete="email"><button class="btn btn--spark" type="submit">Continuar</button><p class="diag__error label" hidden>Digite um e-mail válido.</p></form>
+      <div class="diag__step" data-step="2"><h2>Em qual fase está seu <em>projeto</em> hoje?</h2><div class="diag__choices"><button data-value="Ideia / Início">Ideia / Início</button><button data-value="Operação">Operação</button><button data-value="Escala">Escala</button></div></div>
+      <div class="diag__step" data-step="3"><h2>Qual é o seu maior <em>gargalo</em> agora?</h2><div class="diag__choices"><button data-value="Criar uma LP que vende">LP que vende</button><button data-value="Criar um App/PWA">App / PWA</button><button data-value="Automatizar processos">Automatizar</button><button data-value="Ecossistema completo">Ecossistema</button></div></div>
+      <form class="diag__step" data-step="4"><h2>Me manda o link do seu <em>site ou rede social.</em></h2><input type="text" name="site" required placeholder="https:// ou @perfil"><button class="btn btn--spark" type="submit">Analisar com IA</button>
+        <div class="diag__result"><p class="label diag__loading">Analisando seu negócio…</p><p data-negocio></p><p data-gap></p><p data-acao></p><button class="btn btn--ghost" type="button" data-next>Continuar →</button></div></form>
+      <div class="diag__step" data-step="5"><h2>Qual a sua <em>prioridade</em> de tempo?</h2><div class="diag__choices"><button data-value="Para ontem (Urgência máxima)">Para ontem</button><button data-value="Nas próximas semanas">Próximas semanas</button><button data-value="Estruturando o próximo passo">Estruturando</button></div></div>
+      <form class="diag__step" data-step="6"><h2>Seu <em>WhatsApp</em> com DDD para nosso time entrar em contato?</h2><input type="tel" name="whatsapp" required placeholder="(19) 99999-9999" autocomplete="tel"><button class="btn btn--spark" type="submit">Receber diagnóstico</button><p class="diag__error label" data-error-whatsapp hidden>Informe o DDD + número.</p><p class="diag__error label" data-error-save hidden>Não conseguimos salvar agora. Tente de novo ou chame no WhatsApp.</p></form>
+      <div class="diag__step" data-step="done"><h2>Recebido. <em>Abrindo seu WhatsApp…</em></h2><p class="lede">Nosso time entra em contato em breve com seu diagnóstico completo.</p></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+:root {
+  --ink: #08080A;
+  --ink-2: #121216;
+  --bone: #ECE8E1;
+  --ash: #8A877F;
+  --spark: #F2B544;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --fs-hero: clamp(3rem, 9vw, 9rem);
+  --fs-h2: clamp(2.2rem, 5.5vw, 5rem);
+  --fs-h3: clamp(1.5rem, 2.6vw, 2.4rem);
+  --fs-body: clamp(1.0625rem, 1.1vw, 1.125rem);
+  --fs-label: 0.75rem;
+
+  --gutter: clamp(20px, 5vw, 96px);
+  --space-1: 0.5rem; --space-2: 1rem; --space-3: 2rem; --space-4: 4rem; --space-5: 8rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur: 0.8s;
+}
